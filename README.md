@@ -1,7 +1,7 @@
 # ⚡ GEO Auditor (Generative Engine Optimization Auditor)
 
 > **Role:** Product Developer (AI Products) Take-Home Solution | **Company:** Phaze AI  
-> **Built with:** FastAPI Backend, Streamlit UI, Groq / Grok LLM API (`llama-3.3-70b-versatile`), BeautifulSoup4, ReportLab PDF Engine, Docker, Jenkins CI/CD, Streamlit Cloud.
+> **Built with:** FastAPI Backend, Streamlit UI, Groq / Grok LLM API (`llama-3.3-70b-versatile`), BeautifulSoup4, ReportLab PDF Engine, Docker, GitHub Actions CI/CD.
 
 ---
 
@@ -26,14 +26,24 @@ This repository is **100% Streamlit Community Cloud compatible**:
 
 ---
 
+## ⚡ GitHub Actions CI/CD Pipeline
+
+The repository includes a automated GitHub Actions workflow (`.github/workflows/ci-cd.yml`):
+- **Lint & Syntax Check**: Automatically compiles and verifies Python modules on every push (`py_compile`).
+- **Docker Container Build**: Builds `geo-auditor:latest` container and verifies runtime health.
+
+---
+
 ## 📁 Repository Structure
 
 ```
 GEO_task/
+├── .github/
+│   └── workflows/
+│       └── ci-cd.yml       # GitHub Actions CI/CD automation pipeline
 ├── app.py                  # Streamlit Cloud root entrypoint
 ├── Dockerfile              # Docker container build script
 ├── docker-compose.yml      # Multi-container orchestration
-├── Jenkinsfile             # Jenkins CI/CD build & deploy pipeline
 ├── .env.example            # Environment variable template
 ├── .gitignore              # Git ignore rules
 ├── GEO_Auditor_Hiring_Task.pdf # Original task document

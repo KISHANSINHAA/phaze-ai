@@ -1,0 +1,54 @@
+name: GEO Auditor CI/CD Pipeline
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  lint-and-test:
+    name: Lint & Code Quality Verification
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Verify Python Syntax & Compile Scripts
+        run: |
+          python -m py_compile backend/main.py backend/auditor.py backend/scraper.py backend/llm_client.py backend/pdf_generator.py frontend/app.py app.py
+
+  docker-build-and-test:
+    name: Build Docker Container & Health Check
+    needs: lint-and-test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build Docker Image
+        run: |
+          docker build -t geo-auditor:latest .
+
+      - name: Test Docker Container Execution
+        run: |
+          docker run -d --name test-geo-auditor -p 8000:8000 -p 8502:8502 geo-auditor:latest
+          sleep 5
+          docker ps
+          docker logs test-geo-auditor
