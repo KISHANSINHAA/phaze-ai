@@ -7,24 +7,10 @@
 
 ## 🎬 Working Project Video Walkthrough
 
-![GEO Auditor Interactive Demo](C:\Users\sinha\.gemini\antigravity-ide\brain\cb50bed9-0990-47da-b060-d6782fd7c5b3\geo_auditor_demo.webp)
+[GEO Auditor Interactive Demo](C:\Users\sinha\.gemini\antigravity-ide\brain\cb50bed9-0990-47da-b060-d6782fd7c5b3\geo_auditor_demo.webp)
 
 ---
 
-## ☁️ Streamlit Community Cloud Deployment (3-Click Setup)
-
-This repository is **100% Streamlit Community Cloud compatible**:
-
-1. Push code to your GitHub repo ([https://github.com/KISHANSINHAA/phaze-ai.git](https://github.com/KISHANSINHAA/phaze-ai.git)).
-2. Log into [share.streamlit.io](https://share.streamlit.io/) and click **New App**.
-3. Select repository `KISHANSINHAA/phaze-ai`, branch `main`, and main file path `app.py`.
-4. *(Optional)* Add your API key in **Advanced Settings -> Secrets**:
-   ```toml
-   GROQ_API_KEY = "YOUR_GROQ_API_KEY"
-   ```
-5. Click **Deploy!** 🎉
-
----
 
 ## ⚡ GitHub Actions CI/CD Pipeline
 
