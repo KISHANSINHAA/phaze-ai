@@ -67,6 +67,19 @@ GEO_task/
 
 ---
 
+## 🐳 Docker Hub Repository
+
+The pre-built Docker container image is hosted on Docker Hub:
+```bash
+# Pull image from Docker Hub
+docker pull kishansinha2207/geo-auditor:latest
+
+# Run container
+docker run -d -p 8000:8000 -p 8502:8502 --name geo_auditor kishansinha2207/geo-auditor:latest
+```
+
+---
+
 ## 🚀 How to Run Locally
 
 ### Option 1: Docker Compose (Recommended)

@@ -30,8 +30,8 @@ jobs:
         run: |
           python -m py_compile backend/main.py backend/auditor.py backend/scraper.py backend/llm_client.py backend/pdf_generator.py frontend/app.py app.py
 
-  docker-build-and-test:
-    name: Build Docker Container & Health Check
+  docker-build-and-push:
+    name: Build & Push Docker Image to Docker Hub
     needs: lint-and-test
     runs-on: ubuntu-latest
 
@@ -42,13 +42,20 @@ jobs:
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
-      - name: Build Docker Image
-        run: |
-          docker build -t geo-auditor:latest .
+      - name: Log in to Docker Hub
+        if: github.event_name != 'pull_request' && env.DOCKERHUB_USERNAME != ''
+        uses: docker/login-action@v3
+        env:
+          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-      - name: Test Docker Container Execution
-        run: |
-          docker run -d --name test-geo-auditor -p 8000:8000 -p 8502:8502 geo-auditor:latest
-          sleep 5
-          docker ps
-          docker logs test-geo-auditor
+      - name: Build and Push Docker Image
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          push: ${{ env.DOCKERHUB_USERNAME != '' }}
+          tags: |
+            kishansinha2207/geo-auditor:latest
+            kishansinha2207/geo-auditor:${{ github.sha }}
