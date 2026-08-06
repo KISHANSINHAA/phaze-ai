@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+streamlit
+httpx
+requests
+beautifulsoup4
+lxml
+pydantic
+reportlab
+pandas
+plotly
+python-dotenv

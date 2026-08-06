@@ -1,0 +1,233 @@
+/* GEO Auditor High-Contrast Glassmorphic & Component Theme */
+
+.stApp {
+    background-color: #0F172A;
+    color: #F8FAFC;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Fix Streamlit Top White Header Bar */
+header[data-testid="stHeader"] {
+    background-color: #0F172A !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+div[data-testid="stToolbar"] {
+    color: #F8FAFC !important;
+}
+
+.main .block-container {
+    padding-top: 2rem !important;
+}
+
+/* Headings & Text Color Fixes */
+h1, h2, h3, h4, h5, h6, .stMarkdown p {
+    color: #F8FAFC !important;
+}
+
+.stCaption, caption, small {
+    color: #CBD5E1 !important;
+}
+
+/* Input Labels & Field Contrast Fixes */
+label[data-testid="stWidgetLabel"],
+label[data-testid="stWidgetLabel"] p,
+.stTextInput label,
+.stSelectbox label {
+    color: #E2E8F0 !important;
+    font-weight: 600 !important;
+    font-size: 0.95rem !important;
+    margin-bottom: 4px !important;
+}
+
+div[data-baseweb="input"] input {
+    background-color: #1E293B !important;
+    color: #F8FAFC !important;
+    border-color: rgba(255, 255, 255, 0.2) !important;
+    border-radius: 8px !important;
+}
+
+div[data-baseweb="input"] input::placeholder {
+    color: #64748B !important;
+}
+
+/* =========================================================================
+   BUTTON STYLING (Primary & Secondary Buttons + Download Buttons)
+   ========================================================================= */
+
+/* Primary Buttons */
+button[kind="primary"], 
+div.stButton > button[kind="primary"], 
+div.stDownloadButton > button[kind="primary"] {
+    background: linear-gradient(135deg, #4F46E5, #7C3AED) !important;
+    color: #FFFFFF !important;
+    border: 1px solid #818CF8 !important;
+    border-radius: 8px !important;
+    font-weight: 700 !important;
+    padding: 10px 20px !important;
+}
+
+button[kind="primary"]:hover {
+    background: linear-gradient(135deg, #4338CA, #6D28D9) !important;
+    border-color: #A5B4FC !important;
+}
+
+/* Secondary Buttons & Default Buttons */
+button, 
+div.stButton > button, 
+div.stDownloadButton > button,
+button[kind="secondary"] {
+    background-color: #1E293B !important;
+    color: #F8FAFC !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+}
+
+button:hover, 
+div.stButton > button:hover, 
+div.stDownloadButton > button:hover {
+    background-color: #334155 !important;
+    color: #FFFFFF !important;
+    border-color: #818CF8 !important;
+}
+
+/* Ensure ALL text inside buttons is bright white */
+button p, button div, button span, 
+div.stButton button p, div.stButton button span, div.stButton button div,
+div.stDownloadButton button p, div.stDownloadButton button span, div.stDownloadButton button div {
+    color: #FFFFFF !important;
+    font-weight: 600 !important;
+}
+
+/* =========================================================================
+   RAW AUDIT DATA PAYLOAD (st.json) DARK THEME FIX
+   ========================================================================= */
+
+div[data-testid="stJson"], 
+div.stJson,
+div[data-testid="stJson"] pre {
+    background-color: #011627 !important;
+    color: #D6DEEB !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    border-radius: 12px !important;
+    padding: 16px !important;
+}
+
+div[data-testid="stJson"] span {
+    color: #7FDBCA !important;
+}
+
+div[data-testid="stJson"] [data-json-key] {
+    color: #82AAFF !important;
+}
+
+div[data-testid="stJson"] [data-json-value] {
+    color: #ECC48D !important;
+}
+
+/* =========================================================================
+   TAB HEADERS & EXPANDERS
+   ========================================================================= */
+
+button[data-baseweb="tab"] {
+    background-color: rgba(30, 41, 59, 0.8) !important;
+    border-radius: 8px 8px 0 0 !important;
+    padding: 10px 18px !important;
+    margin-right: 4px !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+button[data-baseweb="tab"] div, button[data-baseweb="tab"] p, button[data-baseweb="tab"] span {
+    color: #94A3B8 !important;
+    font-weight: 600 !important;
+    font-size: 0.95rem !important;
+}
+
+button[data-baseweb="tab"][aria-selected="true"] {
+    background: linear-gradient(135deg, #4F46E5, #7C3AED) !important;
+    border-color: #818CF8 !important;
+}
+
+button[data-baseweb="tab"][aria-selected="true"] div,
+button[data-baseweb="tab"][aria-selected="true"] p,
+button[data-baseweb="tab"][aria-selected="true"] span {
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+}
+
+/* Expander Header Text Fix */
+.streamlit-expanderHeader, div[data-testid="stExpander"] details summary {
+    background-color: #1E293B !important;
+    color: #F8FAFC !important;
+    border-radius: 8px !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+div[data-testid="stExpander"] details summary p, 
+div[data-testid="stExpander"] details summary div, 
+div[data-testid="stExpander"] details summary span {
+    color: #F8FAFC !important;
+    font-weight: 600 !important;
+}
+
+/* =========================================================================
+   GLASSMORPHIC CARDS & BADGES
+   ========================================================================= */
+
+.geo-card {
+    background: rgba(30, 41, 59, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+}
+
+.geo-metric-box {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.25), rgba(168, 85, 247, 0.25));
+    border: 1px solid rgba(129, 140, 248, 0.4);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+}
+
+.geo-score-num {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: #A5B4FC !important;
+}
+
+.geo-grade-badge {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 9999px;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.grade-A { background-color: rgba(34, 197, 94, 0.3); color: #86EFAC !important; border: 1px solid #4ADE80; }
+.grade-B { background-color: rgba(234, 179, 8, 0.3); color: #FDE047 !important; border: 1px solid #FACC15; }
+.grade-C { background-color: rgba(249, 115, 22, 0.3); color: #FDBA74 !important; border: 1px solid #FB923C; }
+.grade-F { background-color: rgba(239, 68, 68, 0.3); color: #FCA5A5 !important; border: 1px solid #F87171; }
+
+.badge-pass { background: rgba(34, 197, 94, 0.25); color: #86EFAC !important; padding: 6px 12px; border-radius: 6px; font-weight: 700; font-size: 0.85rem; border: 1px solid #22C55E; }
+.badge-warning { background: rgba(234, 179, 8, 0.25); color: #FDE047 !important; padding: 6px 12px; border-radius: 6px; font-weight: 700; font-size: 0.85rem; border: 1px solid #EAB308; }
+.badge-fail { background: rgba(239, 68, 68, 0.25); color: #FCA5A5 !important; padding: 6px 12px; border-radius: 6px; font-weight: 700; font-size: 0.85rem; border: 1px solid #EF4444; }
+
+pre, code {
+    border-radius: 8px !important;
+}
+
+section[data-testid="stSidebar"] {
+    background-color: #1E293B !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+section[data-testid="stSidebar"] p, 
+section[data-testid="stSidebar"] span, 
+section[data-testid="stSidebar"] label {
+    color: #E2E8F0 !important;
+}

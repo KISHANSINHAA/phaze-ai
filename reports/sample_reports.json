@@ -1,0 +1,267 @@
+[
+  {
+    "report_id": "sample-vercel",
+    "timestamp": "2026-08-06 10:00:00 UTC",
+    "target_url": "https://vercel.com",
+    "business_name": "Vercel",
+    "industry": "Cloud Infrastructure & Developer Tools",
+    "overall_score": 88.5,
+    "visibility_grade": "A",
+    "categories": [
+      {
+        "name": "AI Bot Crawl Accessibility",
+        "score": 20.0,
+        "max_score": 20.0,
+        "weight_percentage": 20.0,
+        "summary": "Measures whether robots.txt or meta headers block AI bots (GPTBot, ClaudeBot, PerplexityBot)."
+      },
+      {
+        "name": "Structured Data & Entity Clarity",
+        "score": 20.0,
+        "max_score": 25.0,
+        "weight_percentage": 25.0,
+        "summary": "Measures JSON-LD Organization schema presence, @id anchors, and sameAs Knowledge Graph links."
+      },
+      {
+        "name": "RAG Direct Answer & Chunk Readiness",
+        "score": 22.0,
+        "max_score": 25.0,
+        "weight_percentage": 25.0,
+        "summary": "Measures heading hierarchy, <30 word concise definitions, and table/list density for RAG vector extraction."
+      },
+      {
+        "name": "E-E-A-T & Authority Signals",
+        "score": 13.5,
+        "max_score": 15.0,
+        "weight_percentage": 15.0,
+        "summary": "Measures SSL, outbound citation anchors, author schemas, and dateModified update signals."
+      },
+      {
+        "name": "Live AI Model Citation Benchmark",
+        "score": 13.0,
+        "max_score": 15.0,
+        "weight_percentage": 15.0,
+        "summary": "Direct evaluation via Groq/Grok LLM testing brand synthesis and citation confidence."
+      }
+    ],
+    "evidence": [
+      {
+        "check_id": "C1_ROBOTS_ACCESSIBLE",
+        "check_name": "AI Crawler Access Restrictions",
+        "status": "PASS",
+        "score_earned": 20.0,
+        "max_score": 20.0,
+        "summary": "All major AI crawlers (GPTBot, ClaudeBot, PerplexityBot) are allowed access.",
+        "evidence_detail": "No restrictive User-agent directives blocking AI search bots were detected in robots.txt.",
+        "exact_code_found": "User-agent: *\nAllow: /",
+        "expected_code": "User-agent: GPTBot\nAllow: /",
+        "affected_page": "https://vercel.com/robots.txt"
+      },
+      {
+        "check_id": "C2_MISSING_SAMEAS",
+        "check_name": "Knowledge Graph Entity Anchors (sameAs)",
+        "status": "WARNING",
+        "score_earned": 20.0,
+        "max_score": 25.0,
+        "summary": "Organization schema exists but lacks 'sameAs' entity links to Wikidata or official social channels.",
+        "evidence_detail": "The 'sameAs' property links Vercel to authority hubs like Wikidata, Crunchbase, and Wikipedia.",
+        "exact_code_found": "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Organization\",\n  \"name\": \"Vercel\",\n  \"url\": \"https://vercel.com\"\n}",
+        "expected_code": "\"sameAs\": [\"https://www.wikidata.org/wiki/Q105629168\", \"https://en.wikipedia.org/wiki/Vercel\"]",
+        "affected_page": "https://vercel.com"
+      }
+    ],
+    "prioritized_fixes": [
+      {
+        "id": 1,
+        "title": "Add sameAs Array to JSON-LD Organization Schema",
+        "category": "Structured Data & Entity Clarity",
+        "impact": "HIGH",
+        "effort": "LOW",
+        "priority_score": 9.0,
+        "plain_explanation": "Linking your JSON-LD Organization schema to Wikidata and Wikipedia prevents LLMs from hallucinating brand details.",
+        "jargon_explained": "sameAs is a Schema.org property that points to canonical URI definitions for the same real-world entity.",
+        "copy_paste_fix": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Organization\",\n  \"@id\": \"https://vercel.com/#organization\",\n  \"name\": \"Vercel\",\n  \"url\": \"https://vercel.com\",\n  \"sameAs\": [\n    \"https://www.wikidata.org/wiki/Q105629168\",\n    \"https://en.wikipedia.org/wiki/Vercel\",\n    \"https://github.com/vercel\"\n  ]\n}\n</script>",
+        "code_language": "html"
+      }
+    ],
+    "llm_benchmark": {
+      "brand_recognized": true,
+      "ai_summary": "Vercel is a cloud platform for frontend developers, providing static site hosting, serverless functions, and Next.js framework support.",
+      "citation_confidence": 88,
+      "missing_entity_signals": [
+        "Explicit sameAs Wikidata link in homepage JSON-LD"
+      ]
+    },
+    "copy_paste_ready": {
+      "json_ld_schema": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Organization\",\n  \"name\": \"Vercel\",\n  \"url\": \"https://vercel.com\"\n}\n</script>"
+    }
+  },
+  {
+    "report_id": "sample-supabase",
+    "timestamp": "2026-08-06 10:15:00 UTC",
+    "target_url": "https://supabase.com",
+    "business_name": "Supabase",
+    "industry": "Database & Backend as a Service",
+    "overall_score": 82.0,
+    "visibility_grade": "A",
+    "categories": [
+      {
+        "name": "AI Bot Crawl Accessibility",
+        "score": 20.0,
+        "max_score": 20.0,
+        "weight_percentage": 20.0,
+        "summary": "Full AI crawler access in robots.txt."
+      },
+      {
+        "name": "Structured Data & Entity Clarity",
+        "score": 15.0,
+        "max_score": 25.0,
+        "weight_percentage": 25.0,
+        "summary": "Basic schema present, needs explicit entity @id anchors."
+      },
+      {
+        "name": "RAG Direct Answer & Chunk Readiness",
+        "score": 21.0,
+        "max_score": 25.0,
+        "weight_percentage": 25.0,
+        "summary": "Excellent definition paragraphs and product comparison tables."
+      },
+      {
+        "name": "E-E-A-T & Authority Signals",
+        "score": 14.0,
+        "max_score": 15.0,
+        "weight_percentage": 15.0,
+        "summary": "High outbound reference density and active blog update signals."
+      },
+      {
+        "name": "Live AI Model Citation Benchmark",
+        "score": 12.0,
+        "max_score": 15.0,
+        "weight_percentage": 15.0,
+        "summary": "Recognized as Open Source Firebase Alternative."
+      }
+    ],
+    "evidence": [
+      {
+        "check_id": "C1_ROBOTS_ACCESSIBLE",
+        "check_name": "AI Crawler Access Restrictions",
+        "status": "PASS",
+        "score_earned": 20.0,
+        "max_score": 20.0,
+        "summary": "Allowed all AI bots.",
+        "evidence_detail": "robots.txt permits indexing.",
+        "exact_code_found": "User-agent: *\nAllow: /",
+        "expected_code": "User-agent: GPTBot\nAllow: /",
+        "affected_page": "https://supabase.com/robots.txt"
+      }
+    ],
+    "prioritized_fixes": [
+      {
+        "id": 1,
+        "title": "Enhance SoftwareApplication Schema with Pricing & Features",
+        "category": "Structured Data & Entity Clarity",
+        "impact": "HIGH",
+        "effort": "LOW",
+        "priority_score": 9.0,
+        "plain_explanation": "Adding SoftwareApplication schema lets AI engines quote database feature limits directly in answer comparisons.",
+        "jargon_explained": "SoftwareApplication is a schema type for developer products.",
+        "copy_paste_fix": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"SoftwareApplication\",\n  \"name\": \"Supabase\",\n  \"applicationCategory\": \"DeveloperApplication\",\n  \"operatingSystem\": \"Cloud\"\n}\n</script>",
+        "code_language": "html"
+      }
+    ],
+    "llm_benchmark": {
+      "brand_recognized": true,
+      "ai_summary": "Supabase is an open-source Firebase alternative providing PostgreSQL databases, Auth, Edge Functions, and Realtime subscriptions.",
+      "citation_confidence": 82,
+      "missing_entity_signals": [
+        "SoftwareApplication schema pricing specification"
+      ]
+    },
+    "copy_paste_ready": {
+      "json_ld_schema": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Organization\",\n  \"name\": \"Supabase\",\n  \"url\": \"https://supabase.com\"\n}\n</script>"
+    }
+  },
+  {
+    "report_id": "sample-stripe",
+    "timestamp": "2026-08-06 10:30:00 UTC",
+    "target_url": "https://stripe.com",
+    "business_name": "Stripe",
+    "industry": "Financial Technology & Payment Processing",
+    "overall_score": 94.0,
+    "visibility_grade": "A+",
+    "categories": [
+      {
+        "name": "AI Bot Crawl Accessibility",
+        "score": 20.0,
+        "max_score": 20.0,
+        "weight_percentage": 20.0,
+        "summary": "Full AI crawler access."
+      },
+      {
+        "name": "Structured Data & Entity Clarity",
+        "score": 25.0,
+        "max_score": 25.0,
+        "weight_percentage": 25.0,
+        "summary": "Complete Organization & WebSite JSON-LD graph."
+      },
+      {
+        "name": "RAG Direct Answer & Chunk Readiness",
+        "score": 22.0,
+        "max_score": 25.0,
+        "weight_percentage": 25.0,
+        "summary": "Clear heading hierarchy and dense API documentation blocks."
+      },
+      {
+        "name": "E-E-A-T & Authority Signals",
+        "score": 15.0,
+        "max_score": 15.0,
+        "weight_percentage": 15.0,
+        "summary": "Top tier authority signals."
+      },
+      {
+        "name": "Live AI Model Citation Benchmark",
+        "score": 12.0,
+        "max_score": 15.0,
+        "weight_percentage": 15.0,
+        "summary": "Widely cited as gold standard payment infrastructure."
+      }
+    ],
+    "evidence": [
+      {
+        "check_id": "C1_ROBOTS_ACCESSIBLE",
+        "check_name": "AI Crawler Access Restrictions",
+        "status": "PASS",
+        "score_earned": 20.0,
+        "max_score": 20.0,
+        "summary": "All crawlers allowed.",
+        "evidence_detail": "robots.txt is open.",
+        "exact_code_found": "User-agent: *\nAllow: /",
+        "expected_code": "User-agent: GPTBot\nAllow: /",
+        "affected_page": "https://stripe.com/robots.txt"
+      }
+    ],
+    "prioritized_fixes": [
+      {
+        "id": 1,
+        "title": "Include FAQPage Schema on Core Solution Pages",
+        "category": "Content & RAG Extraction",
+        "impact": "MEDIUM",
+        "effort": "LOW",
+        "priority_score": 7.5,
+        "plain_explanation": "Adding FAQPage JSON-LD schema ensures AI engines extract direct pricing and integration steps into user answers.",
+        "jargon_explained": "FAQPage schema structures question-answer pairs for search engine Rich Snippets.",
+        "copy_paste_fix": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"FAQPage\",\n  \"mainEntity\": []\n}\n</script>",
+        "code_language": "html"
+      }
+    ],
+    "llm_benchmark": {
+      "brand_recognized": true,
+      "ai_summary": "Stripe is a financial infrastructure platform for businesses, offering payment processing APIs, billing, and card issuing.",
+      "citation_confidence": 95,
+      "missing_entity_signals": []
+    },
+    "copy_paste_ready": {
+      "json_ld_schema": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Organization\",\n  \"name\": \"Stripe\",\n  \"url\": \"https://stripe.com\"\n}\n</script>"
+    }
+  }
+]

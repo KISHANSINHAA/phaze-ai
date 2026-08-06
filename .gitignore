@@ -1,0 +1,25 @@
+# Python & Environment
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+.env
+
+# Streamlit & IDE
+.streamlit/
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Temporary / Build artifacts
+*.log
+dist/
+build/
+*.egg-info/
