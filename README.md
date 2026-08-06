@@ -1,14 +1,28 @@
 # ⚡ GEO Auditor (Generative Engine Optimization Auditor)
 
 > **Role:** Product Developer (AI Products) Take-Home Solution | **Company:** Phaze AI  
-> **Built with:** FastAPI Backend, Streamlit UI, Groq / Grok LLM API (`llama-3.3-70b-versatile`), BeautifulSoup4, ReportLab PDF Engine.
+> **Built with:** FastAPI Backend, Streamlit UI, Groq / Grok LLM API (`llama-3.3-70b-versatile`), BeautifulSoup4, ReportLab PDF Engine, Docker, Jenkins CI/CD.
 
 ---
 
-## 📁 Project Structure
+## 🎬 Working Project Video Walkthrough
+
+![GEO Auditor Interactive Demo](C:\Users\sinha\.gemini\antigravity-ide\brain\cb50bed9-0990-47da-b060-d6782fd7c5b3\geo_auditor_demo.webp)
+
+---
+
+## 📁 Repository Structure
 
 ```
 GEO_task/
+├── Dockerfile              # Docker container build script
+├── docker-compose.yml      # Multi-container orchestration
+├── Jenkinsfile             # Jenkins CI/CD build & deploy pipeline
+├── .env.example            # Environment variable template
+├── .gitignore              # Git ignore rules
+├── GEO_Auditor_Hiring_Task.pdf # Original task document
+├── README.md               # Complete documentation & architectural defense
+├── requirements.txt        # Python dependencies
 ├── backend/
 │   ├── __init__.py
 │   ├── main.py             # FastAPI entry point & REST API routes
@@ -21,35 +35,46 @@ GEO_task/
 │   ├── __init__.py
 │   ├── app.py              # Streamlit interactive UI dashboard
 │   └── styles.css          # Glassmorphic high-contrast CSS styling
-├── reports/
-│   └── sample_reports.json # Pre-rendered audit reports for 3 real businesses
-├── GEO_Auditor_Hiring_Task.pdf # Original task document
-├── README.md               # Complete documentation & architectural defense
-└── requirements.txt        # Python dependencies
+└── reports/
+    └── sample_reports.json # Pre-rendered audit reports for 3 real businesses
 ```
 
 ---
 
 ## 🚀 How to Run
 
-### 1. Install Dependencies
+### Option 1: Docker Compose (Recommended)
 ```bash
+# Build and launch multi-container setup
+docker-compose up -d --build
+
+# Open Streamlit UI at http://localhost:8502
+# FastAPI Backend health at http://localhost:8000/health
+```
+
+### Option 2: Local Python Execution
+```bash
+# 1. Install dependencies
 pip install -r requirements.txt
-```
 
-### 2. Start FastAPI Backend (Terminal 1)
-```bash
+# 2. Start FastAPI Backend (Terminal 1)
 python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000 --reload
-```
 
-### 3. Launch Streamlit UI (Terminal 2)
-```bash
+# 3. Launch Streamlit UI (Terminal 2)
 python -m streamlit run frontend/app.py --server.port 8502
 ```
-
 Open **http://localhost:8502** in your browser.
 
-> 🔑 **API Key Note:** Enter your Groq (`gsk_...`) or xAI Grok (`xai-...`) API key in the `.env` file or in the Streamlit sidebar input.
+---
+
+## ⚙️ Jenkins CI/CD Pipeline
+
+The included `Jenkinsfile` defines a 5-stage automated pipeline:
+1. **Checkout**: Source code retrieval from GitHub.
+2. **Environment & Syntax Verification**: Validates Python syntax using `py_compile`.
+3. **Build Docker Image**: Builds image `geo-auditor:${BUILD_NUMBER}`.
+4. **Docker Compose Deploy**: Deploys services using Docker Compose.
+5. **Health & Integration Test**: Performs HTTP health check against `http://localhost:8000/health`.
 
 ---
 
@@ -81,17 +106,6 @@ We built **5 Deep & Defensible GEO Check Modules**:
 
 ---
 
-## ✂️ What We Chose to Cut and Why (Scope Decisions)
-
-| Omitted Feature | Reason for Cutting |
-|---|---|
-| **User Accounts / Auth / Billing** | Explicitly asked to skip. Adds zero product value to the audit report quality. |
-| **Database (PostgreSQL / SQLite)** | Audit reports are generated dynamically and saved in lightweight JSON cache (`reports/sample_reports.json`). A database would introduce unnecessary setup overhead for reviewers. |
-| **Surface-Level Keyword Density Scrapers** | TF-IDF and keyword frequency checks are obsolete in semantic AI vector search. |
-| **Mobile Responsiveness / Full CSS Frameworks** | The task rubric explicitly notes "Mobile responsiveness — not graded". Streamlit + custom CSS delivers a clean desktop experience. |
-
----
-
 ## 🔬 What's Real vs. What's Mocked
 
 | Component | Status | Details |
@@ -105,8 +119,7 @@ We built **5 Deep & Defensible GEO Check Modules**:
 
 ---
 
-## 🔮 What We'd Build Next With Another Week
+## 🐙 GitHub Repository
 
-1. **Perplexity / ChatGPT Multi-LLM Live Citation Testing**: Run automated queries across multiple LLM endpoints (Perplexity API, OpenAI, Claude API) to display a side-by-side matrix of how each engine cites the brand.
-2. **Automated GitHub / CMS Pull Request Generator**: Auto-generate a Git commit or WordPress plugin patch that injects the JSON-LD schema and updates `robots.txt` automatically.
-3. **Competitive GEO Benchmarking**: Compare target business against top 3 competitors in AI search citation share.
+- **Repository**: [https://github.com/KISHANSINHAA/phaze-ai.git](https://github.com/KISHANSINHAA/phaze-ai.git)
+- **Branch**: `main`
