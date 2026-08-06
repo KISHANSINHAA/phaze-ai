@@ -1,7 +1,7 @@
 # ⚡ GEO Auditor (Generative Engine Optimization Auditor)
 
 > **Role:** Product Developer (AI Products) Take-Home Solution | **Company:** Phaze AI  
-> **Built with:** FastAPI Backend, Streamlit UI, Groq / Grok LLM API (`llama-3.3-70b-versatile`), BeautifulSoup4, ReportLab PDF Engine, Docker, Jenkins CI/CD.
+> **Built with:** FastAPI Backend, Streamlit UI, Groq / Grok LLM API (`llama-3.3-70b-versatile`), BeautifulSoup4, ReportLab PDF Engine, Docker, Jenkins CI/CD, Streamlit Cloud.
 
 ---
 
@@ -11,10 +11,26 @@
 
 ---
 
+## ☁️ Streamlit Community Cloud Deployment (3-Click Setup)
+
+This repository is **100% Streamlit Community Cloud compatible**:
+
+1. Push code to your GitHub repo ([https://github.com/KISHANSINHAA/phaze-ai.git](https://github.com/KISHANSINHAA/phaze-ai.git)).
+2. Log into [share.streamlit.io](https://share.streamlit.io/) and click **New App**.
+3. Select repository `KISHANSINHAA/phaze-ai`, branch `main`, and main file path `app.py`.
+4. *(Optional)* Add your API key in **Advanced Settings -> Secrets**:
+   ```toml
+   GROQ_API_KEY = "YOUR_GROQ_API_KEY"
+   ```
+5. Click **Deploy!** 🎉
+
+---
+
 ## 📁 Repository Structure
 
 ```
 GEO_task/
+├── app.py                  # Streamlit Cloud root entrypoint
 ├── Dockerfile              # Docker container build script
 ├── docker-compose.yml      # Multi-container orchestration
 ├── Jenkinsfile             # Jenkins CI/CD build & deploy pipeline
@@ -41,15 +57,11 @@ GEO_task/
 
 ---
 
-## 🚀 How to Run
+## 🚀 How to Run Locally
 
 ### Option 1: Docker Compose (Recommended)
 ```bash
-# Build and launch multi-container setup
 docker-compose up -d --build
-
-# Open Streamlit UI at http://localhost:8502
-# FastAPI Backend health at http://localhost:8000/health
 ```
 
 ### Option 2: Local Python Execution
@@ -61,20 +73,9 @@ pip install -r requirements.txt
 python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000 --reload
 
 # 3. Launch Streamlit UI (Terminal 2)
-python -m streamlit run frontend/app.py --server.port 8502
+python -m streamlit run app.py --server.port 8502
 ```
 Open **http://localhost:8502** in your browser.
-
----
-
-## ⚙️ Jenkins CI/CD Pipeline
-
-The included `Jenkinsfile` defines a 5-stage automated pipeline:
-1. **Checkout**: Source code retrieval from GitHub.
-2. **Environment & Syntax Verification**: Validates Python syntax using `py_compile`.
-3. **Build Docker Image**: Builds image `geo-auditor:${BUILD_NUMBER}`.
-4. **Docker Compose Deploy**: Deploys services using Docker Compose.
-5. **Health & Integration Test**: Performs HTTP health check against `http://localhost:8000/health`.
 
 ---
 

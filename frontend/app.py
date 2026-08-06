@@ -15,8 +15,7 @@ from backend.auditor import run_geo_audit
 from backend.pdf_generator import generate_pdf_report
 from backend.models import AuditReport
 
-from dotenv import load_dotenv
-load_dotenv()
+from backend.llm_client import get_api_key
 
 st.set_page_config(
     page_title="GEO Auditor — Generative Engine Optimization",
@@ -25,8 +24,8 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-BACKEND_URL = "http://127.0.0.1:8000"
-DEFAULT_API_KEY = os.getenv("GROQ_API_KEY") or os.getenv("XAI_API_KEY") or ""
+BACKEND_URL = os.getenv("BACKEND_URL", "http://127.0.0.1:8000")
+DEFAULT_API_KEY = get_api_key()
 
 css_file = os.path.join(os.path.dirname(__file__), "styles.css")
 if os.path.exists(css_file):

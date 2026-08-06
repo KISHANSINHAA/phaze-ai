@@ -3,19 +3,43 @@ import httpx
 import json
 import logging
 from typing import Dict, Any, Optional
-
 from dotenv import load_dotenv
+
 load_dotenv()
 
 logger = logging.getLogger(__name__)
 
-DEFAULT_API_KEY = os.getenv("GROQ_API_KEY") or os.getenv("XAI_API_KEY") or os.getenv("GROK_API_KEY") or ""
+def get_api_key(passed_key: Optional[str] = None) -> str:
+    if passed_key and passed_key.strip():
+        return passed_key.strip()
+    
+    # 1. Check Streamlit Cloud Secrets
+    try:
+        import streamlit as st
+        if hasattr(st, "secrets"):
+            if "GROQ_API_KEY" in st.secrets:
+                return st.secrets["GROQ_API_KEY"]
+            if "XAI_API_KEY" in st.secrets:
+                return st.secrets["XAI_API_KEY"]
+            if "GROK_API_KEY" in st.secrets:
+                return st.secrets["GROK_API_KEY"]
+    except Exception:
+        pass
+
+    # 2. Check Environment Variables / .env
+    env_key = os.getenv("GROQ_API_KEY") or os.getenv("XAI_API_KEY") or os.getenv("GROK_API_KEY")
+    if env_key:
+        return env_key
+
+    # 3. Fallback default
+    return os.getenv("GROQ_API_KEY") or os.getenv("XAI_API_KEY") or ""
+
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 XAI_URL = "https://api.x.ai/v1/chat/completions"
 
 class GEOLLMClient:
     def __init__(self, api_key: Optional[str] = None):
-        self.api_key = api_key or os.getenv("GROQ_API_KEY") or os.getenv("XAI_API_KEY") or DEFAULT_API_KEY
+        self.api_key = get_api_key(api_key)
 
     async def query_llm(self, prompt: str, system_prompt: str = "You are an expert Generative Engine Optimization (GEO) & AI Search analyst.", temperature: float = 0.2) -> Optional[str]:
         if not self.api_key:
