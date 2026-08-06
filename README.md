@@ -4,10 +4,12 @@
 > **Built with:** FastAPI Backend, Streamlit UI, Groq / Grok LLM API (`llama-3.3-70b-versatile`), BeautifulSoup4, ReportLab PDF Engine, Docker, GitHub Actions CI/CD.
 
 ---
-
 ## 🎬 Working Project Video Walkthrough
 
-[GEO Auditor Interactive Demo]([[C:\Users\sinha\.gemini\antigravity-ide\brain\cb50bed9-0990-47da-b060-d6782fd7c5b3\geo_auditor_demo.webp](https://phaze-ai.streamlit.app/](https://drive.google.com/file/d/1dDsTvx3n5Oi8ZP4lfPZ8wCWk4IZe9M9K/view?usp=sharing)))
+Watch the complete demo of the GEO Auditor application, including the audit workflow, report generation, and key design decisions.
+
+**🎥 Demo Video:**  
+https://drive.google.com/file/d/1dDsTvx3n5Oi8ZP4lfPZ8wCWk4IZe9M9K/view?usp=sharing
 
 ---
 
