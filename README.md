@@ -80,14 +80,24 @@ docker run -d -p 8000:8000 -p 8502:8502 --name geo_auditor kishansinha2207/geo-a
 
 ---
 
-## 🚀 How to Run Locally
+## 🚀 How to Run
 
-### Option 1: Docker Compose (Recommended)
+### Option 1: Pull from Docker Hub & Run (Fastest)
+```bash
+# 1. Pull pre-built container from Docker Hub
+docker pull kishansinha2207/geo-auditor:latest
+
+# 2. Run container
+docker run -d -p 8000:8000 -p 8502:8502 --name geo_auditor kishansinha2207/geo-auditor:latest
+```
+Open **http://localhost:8502** in your browser.
+
+### Option 2: Docker Compose (Local Build)
 ```bash
 docker-compose up -d --build
 ```
 
-### Option 2: Local Python Execution
+### Option 3: Local Python Execution
 ```bash
 # 1. Install dependencies
 pip install -r requirements.txt
