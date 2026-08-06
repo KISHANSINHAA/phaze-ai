@@ -7,7 +7,7 @@
 
 ## 🎬 Working Project Video Walkthrough
 
-[GEO Auditor Interactive Demo](C:\Users\sinha\.gemini\antigravity-ide\brain\cb50bed9-0990-47da-b060-d6782fd7c5b3\geo_auditor_demo.webp)
+[GEO Auditor Interactive Demo]([[C:\Users\sinha\.gemini\antigravity-ide\brain\cb50bed9-0990-47da-b060-d6782fd7c5b3\geo_auditor_demo.webp](https://phaze-ai.streamlit.app/](https://drive.google.com/file/d/1dDsTvx3n5Oi8ZP4lfPZ8wCWk4IZe9M9K/view?usp=sharing)))
 
 ---
 
