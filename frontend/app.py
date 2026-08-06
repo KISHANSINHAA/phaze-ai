@@ -15,6 +15,9 @@ from backend.auditor import run_geo_audit
 from backend.pdf_generator import generate_pdf_report
 from backend.models import AuditReport
 
+from dotenv import load_dotenv
+load_dotenv()
+
 st.set_page_config(
     page_title="GEO Auditor — Generative Engine Optimization",
     page_icon="⚡",
@@ -56,15 +59,6 @@ with st.sidebar:
         </div>
     </div>
     """, unsafe_allow_html=True)
-    
-    st.markdown("---")
-    st.subheader("⚙️ API Configuration")
-    api_key_input = st.text_input(
-        "Groq / Grok API Key",
-        value=DEFAULT_API_KEY,
-        type="password",
-        help="Default Groq key active. You can also enter a custom xAI Grok (xai-...) or Groq (gsk-...) API key."
-    )
     
     st.markdown("---")
     st.subheader("🌐 Service Status")
@@ -115,7 +109,7 @@ if run_audit_btn:
                         "url": url_input.strip(),
                         "business_name": biz_input.strip() or None,
                         "industry": industry_input.strip() or None,
-                        "api_key": api_key_input.strip() or None
+                        "api_key": DEFAULT_API_KEY
                     }
                     resp = httpx.post(f"{BACKEND_URL}/api/audit", json=req_payload, timeout=60.0)
                     if resp.status_code == 200:
@@ -129,7 +123,7 @@ if run_audit_btn:
                         target_url=url_input.strip(),
                         business_name=biz_input.strip(),
                         industry=industry_input.strip(),
-                        api_key=api_key_input.strip()
+                        api_key=DEFAULT_API_KEY
                     ))
                     st.session_state["current_report"] = report_obj.model_dump()
                     st.success("Audit completed successfully via local GEO engine!")
